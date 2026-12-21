@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vibeml-studio"
-version = "0.1.0"
+version = "0.1.1"
 description = "VibeML SDK and CLI: audit, split, plan, fine-tune, quantize and publish models you own."
 readme = "README.md"
 authors = [{ name = "Vishnu Suresh Perumbavoor" }]
@@ -20,6 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+jarvis = ["vsptrainagents[jarvis]>=1.0.0"]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 
 [project.scripts]

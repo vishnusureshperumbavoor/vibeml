@@ -14,8 +14,9 @@ Importing `vibeml` never pulls in torch (the thin-host rule is inherited).
 ## Install
 
 ```bash
-pip install vibeml-studio          # once published to PyPI
-pip install "vibeml-studio[dev]"   # tests/lint
+pip install vibeml-studio            # once published to PyPI
+pip install "vibeml-studio[jarvis]"  # + JarvisLabs SDK for remote GPU training
+pip install "vibeml-studio[dev]"     # tests/lint
 curl -fsSL https://github.com/vishnusureshperumbavoor/vibeml/releases/latest/download/install.sh | sh
 ```
 
