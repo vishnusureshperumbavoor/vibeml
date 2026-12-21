@@ -4,9 +4,11 @@
 #   curl -fsSL https://github.com/vishnusureshperumbavoor/vibeml/releases/latest/download/install.sh | sh
 #
 # Environment:
-#   VIBEML_VERSION   pinned version (default: 0.1.0), or "latest"
-#   VIBEML_GIT_REF   GitHub tag/branch fallback (default: v<version>)
-#   VIBEML_REPO      GitHub repo used for the source fallback
+#   VIBEML_VERSION      pinned version (default: 0.1.0), or "latest"
+#   VIBEML_GIT_REF      GitHub tag/branch fallback (default: v<version>)
+#   VIBEML_REPO         GitHub repo used for the source fallback
+#   VIBEML_ENGINE_REF   vsptrainagents git ref for the pre-PyPI fallback
+#                       (default: v1.0.0; ignored once PyPI has both)
 set -eu
 
 REPO="${VIBEML_REPO:-vishnusureshperumbavoor/vibeml}"
@@ -66,7 +68,12 @@ install_pypi() {
 }
 
 install_github() {
-    uv tool install --force --quiet "vibeml-studio @ git+https://github.com/${REPO}.git@${1}"
+    # vibeml-studio depends on vsptrainagents; until both are on PyPI the
+    # engine is supplied straight from its Git tag (same fallback shape as
+    # vspagent 4.0.0's GitHub install).
+    uv tool install --force --quiet \
+        --with "vsptrainagents @ git+https://github.com/vishnusureshperumbavoor/vsptrainagent.git@${VIBEML_ENGINE_REF:-v1.0.0}" \
+        "vibeml-studio @ git+https://github.com/${REPO}.git@${1}"
 }
 
 pypi_has_version() {
