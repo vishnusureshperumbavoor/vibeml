@@ -4,15 +4,15 @@
 #   curl -fsSL https://github.com/vishnusureshperumbavoor/vibeml/releases/latest/download/install.sh | sh
 #
 # Environment:
-#   VIBEML_VERSION      pinned version (default: 0.1.5), or "latest"
+#   VIBEML_VERSION      pinned version (default: 0.1.6), or "latest"
 #   VIBEML_GIT_REF      GitHub tag/branch fallback (default: v<version>)
 #   VIBEML_REPO         GitHub repo used for the source fallback
 #   VIBEML_ENGINE_REF   vsptrainagents git ref for the pre-PyPI fallback
-#                       (default: v1.0.6; ignored once PyPI has both)
+#                       (default: v1.0.8; ignored once PyPI has both)
 set -eu
 
 REPO="${VIBEML_REPO:-vishnusureshperumbavoor/vibeml}"
-VERSION="${VIBEML_VERSION:-0.1.5}"
+VERSION="${VIBEML_VERSION:-0.1.6}"
 GIT_REF="${VIBEML_GIT_REF:-v${VERSION}}"
 if [ "$VERSION" = "latest" ]; then
     GIT_REF="${VIBEML_GIT_REF:-master}"
@@ -23,7 +23,7 @@ usage() {
 Usage: install.sh [--uninstall]
 
 Installs the vibeml SDK/CLI with uv, without root privileges.
-Set VIBEML_VERSION to pin a release, e.g. VIBEML_VERSION=0.1.5.
+Set VIBEML_VERSION to pin a release, e.g. VIBEML_VERSION=0.1.6.
 EOF
 }
 
@@ -72,7 +72,7 @@ install_github() {
     # engine is supplied straight from its Git tag (same fallback shape as
     # vspagent 4.0.0's GitHub install).
     uv tool install --force --quiet \
-        --with "vsptrainagents[jarvis] @ git+https://github.com/vishnusureshperumbavoor/vsptrainagent.git@${VIBEML_ENGINE_REF:-v1.0.6}" \
+        --with "vsptrainagents[jarvis] @ git+https://github.com/vishnusureshperumbavoor/vsptrainagent.git@${VIBEML_ENGINE_REF:-v1.0.8}" \
         "vibeml-studio @ git+https://github.com/${REPO}.git@${1}"
 }
 

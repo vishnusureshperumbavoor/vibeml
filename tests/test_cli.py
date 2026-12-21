@@ -10,7 +10,7 @@ from vibeml.studio import resolve_studio_dir
 
 def test_version_flag(capsys) -> None:
     assert main(["--version"]) == 0
-    assert "vibeml 0.1.5" in capsys.readouterr().out
+    assert "vibeml 0.1.6" in capsys.readouterr().out
 
 
 def test_engine_commands_are_delegated(tmp_path, capsys) -> None:
