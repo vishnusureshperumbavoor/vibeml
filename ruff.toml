@@ -1,0 +1,20 @@
+# Lint configuration (mirrors the vsptrainagents engine).
+line-length = 100
+target-version = "py312"
+exclude = [
+    ".venv",
+]
+
+[lint]
+select = [
+    "E4",   # import syntax
+    "E7",   # statements
+    "E9",   # runtime errors
+    "F",    # pyflakes
+    "I",    # import order
+    "UP",   # pyupgrade
+    "B",    # bugbear
+]
+
+[lint.isort]
+combine-as-imports = true

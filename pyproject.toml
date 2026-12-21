@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vibeml-studio"
+version = "0.1.0"
+description = "VibeML SDK and CLI: audit, split, plan, fine-tune, quantize and publish models you own."
+readme = "README.md"
+authors = [{ name = "Vishnu Suresh Perumbavoor" }]
+license = { text = "MIT" }
+requires-python = ">=3.10"
+# The engine lives in the vsptrainagents distribution; vibeml is the branded
+# SDK/CLI facade over it (see README "Publish order"). The dist is named
+# vibeml-studio because the bare `vibeml` name on PyPI belongs to an unrelated
+# placeholder package; the import name and CLI command stay `vibeml`
+# (same dist/import split as scikit-learn -> sklearn).
+dependencies = [
+    "vsptrainagents>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+vibeml = "vibeml.cli:main"
+vibeml-studio = "vibeml.cli:main"
+
+[project.urls]
+GitHub = "https://github.com/vishnusureshperumbavoor/vibeml"
+Issues = "https://github.com/vishnusureshperumbavoor/vibeml/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vibeml*"]
