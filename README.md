@@ -59,6 +59,8 @@ Engine commands are delegated unchanged to `vsptrainagents`; `vibeml` adds
 `$VIBEML_STUDIO_DIR`, a sibling `Vibe-ML-Studio` checkout, or the current
 directory.
 
+New users: see **[GUIDE.md](GUIDE.md)** for the step-by-step workflow.
+
 ## Development
 
 ```bash
