@@ -8,7 +8,7 @@ import vibeml
 
 
 def test_version_is_reported() -> None:
-    assert vibeml.__version__ == "0.1.8"
+    assert vibeml.__version__ == "0.1.9"
 
 
 def test_importing_vibeml_does_not_pull_in_torch() -> None:

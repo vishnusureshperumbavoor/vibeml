@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import importlib
 
-__version__ = "0.1.8"
+__version__ = "0.1.9"
 __author__ = "Vishnu Suresh Perumbavoor"
 
 _LAZY: dict[str, str] = {

@@ -30,11 +30,19 @@ export HF_TOKEN=...                # only if you publish to Hugging Face
 
 ## 3. Prepare your dataset
 
-Format: one JSON object per line (JSONL), ChatML conversations ending with an
-assistant turn. Optional top-level fields help the safety checks:
+Formats: ChatML JSONL (one conversation per line), a JSON array of rows, or
+CSV/TSV with text + label columns. ChatML rows look like:
 
 ```json
 {"messages": [{"role": "user", "content": "…"}, {"role": "assistant", "content": "…"}], "label": "toxic", "patient_id": "p-123"}
+```
+
+Convert flat rows explicitly when you want control (`--text-col`,
+`--label-col`, `--instruction-col`); `train` also accepts `.json`/`.csv`/`.tsv`
+directly and converts internally:
+
+```bash
+vibeml dataset convert -i data.csv -o data.chatml.jsonl
 ```
 
 ```bash
